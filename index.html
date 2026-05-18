@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catnip Labs — Tools for the things you love</title>
+  <meta name="description" content="Catnip Labs makes small, focused tools for music lovers and creators. Free to try, built to last.">
+  <meta property="og:title" content="Catnip Labs — Tools for the things you love">
+  <meta property="og:description" content="Catnip Labs makes small, focused tools for music lovers and creators.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Catnip Labs — Tools for the things you love">
+  <meta name="twitter:description" content="Catnip Labs makes small, focused tools for music lovers and creators.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink: #FF4489;
+      --pink-dim: rgba(255, 68, 137, 0.12);
+      --pink-border: rgba(255, 68, 137, 0.3);
+      --gold: #FFD415;
+      --cyan: #32B8BB;
+      --purple: #A855F7;
+      --orange: #FF8C42;
+      --rainbow: linear-gradient(90deg, #FF4489 0%, #FF8C42 28%, #FFD415 50%, #32B8BB 75%, #A855F7 100%);
+      --glow-sm: 0 0 18px rgba(255, 68, 137, 0.38);
+      --glow-md: 0 0 32px rgba(255, 68, 137, 0.55);
+      --bg: #0e0e0e;
+      --surface: #181818;
+      --surface-2: #242424;
+      --border: #2a2a2a;
+      --text: #fff;
+      --muted: #a7a7a7;
+      --radius: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--pink); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 14, 14, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      background: var(--rainbow);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none !important;
+    }
+
+    .nav-brand-icon {
+      width: 30px;
+      height: 30px;
+      background: var(--rainbow);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.15s;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease, box-shadow 0.2s ease;
+      border: none;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+
+    .btn:hover  { filter: brightness(1.12); transform: translateY(-1px); text-decoration: none; }
+    .btn:active { transform: translateY(0); filter: brightness(0.95); }
+
+    .btn-primary { background: var(--pink); color: #000; box-shadow: var(--glow-sm); }
+    .btn-primary:hover { box-shadow: var(--glow-md); }
+    .btn-ghost   { background: transparent; color: var(--text); border: 1px solid #3a3a3a; }
+    .btn-ghost:hover { background: var(--surface-2); border-color: #555; }
+    .btn-sm { padding: 8px 18px; font-size: 13px; }
+    .btn-lg { padding: 14px 30px; font-size: 15px; }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section { padding: 96px 0; }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 100px 0 88px;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(255, 68, 137, 0.12) 0%, transparent 70%);
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pink-dim);
+      color: var(--pink);
+      border: 1px solid var(--pink-border);
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -1.5px;
+      margin-bottom: 24px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: var(--rainbow);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 520px;
+      margin: 0 auto 48px;
+    }
+
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Products ── */
+    .products { background: var(--bg); }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
+
+    h2.heading {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .subtext {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 520px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: var(--pink-border);
+      box-shadow: 0 0 40px rgba(255, 68, 137, 0.1), 0 16px 48px rgba(0, 0, 0, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .product-card-header {
+      padding: 36px 36px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+
+    .product-icon-pink   { background: var(--pink-dim); }
+    .product-icon-purple { background: rgba(168, 85, 247, 0.12); }
+    .product-icon-cyan   { background: rgba(50, 184, 187, 0.12); }
+    .product-icon-gold   { background: rgba(255, 212, 21, 0.12); }
+
+    .product-type {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .product-card h3 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 12px;
+    }
+
+    .product-card p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .product-card-body {
+      padding: 28px 36px 36px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 32px;
+      flex: 1;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 6px 0;
+    }
+
+    .feature-list li::before {
+      content: '→';
+      color: var(--pink);
+      font-size: 13px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .product-card-footer {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .price-tag {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .price-tag strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* ── About ── */
+    .about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about h2 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .about p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .about p:last-child { margin-bottom: 0; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .stat-number {
+      font-size: 36px;
+      font-weight: 800;
+      background: var(--rainbow);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ── CTA ── */
+    .cta {
+      text-align: center;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 68, 137, 0.1) 0%, transparent 70%);
+      border-top: 1px solid var(--border);
+    }
+
+    .cta h2 {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      background: var(--rainbow);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    footer a { color: var(--muted); transition: color 0.15s; }
+    footer a:hover { color: var(--pink); text-decoration: none; }
+    .footer-copy { font-size: 13px; color: #555; }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .hero h1    { font-size: 46px; }
+      .products-grid { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+      .about-inner   { grid-template-columns: 1fr; gap: 40px; }
+      h2.heading     { font-size: 32px; }
+      .cta h2        { font-size: 32px; }
+    }
+
+    @media (max-width: 560px) {
+      nav { padding: 12px 16px; }
+      .nav-links { display: none; }
+      .hero { padding: 64px 0 72px; }
+      .hero h1 { font-size: 36px; letter-spacing: -0.8px; }
+      .hero p  { font-size: 16px; }
+      .section { padding: 72px 0; }
+      .product-card-header { padding: 28px 24px 22px; }
+      .product-card-body   { padding: 22px 24px 28px; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ── -->
+  <nav>
+    <a href="#" class="nav-brand">
+      <div class="nav-brand-icon">🐾</div>
+      Catnip Labs
+    </a>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a id="nav-support" href="#">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-label">Independent Software Studio</div>
+      <h1>Tools for the<br>things you <em>love</em></h1>
+      <p>
+        Catnip Labs builds small, focused software for music lovers and creators.
+        Each tool does one thing — and does it well.
+      </p>
+      <div class="hero-btns">
+        <a href="#products" class="btn btn-primary btn-lg">See Our Products</a>
+        <a id="hero-contact" href="#" class="btn btn-ghost btn-lg">Get in Touch</a>
+      </div>
+    </div>
+  </header>
+
+  <hr class="divider">
+
+  <!-- ── Products ── -->
+  <section class="section products" id="products">
+    <div class="container">
+      <div class="section-tag">Products</div>
+      <h2 class="heading">What we've built</h2>
+      <p class="subtext">Two tools, two problems solved. More on the way.</p>
+
+      <div class="products-grid">
+
+        <!-- GrooveVision -->
+        <div class="product-card">
+          <div class="product-card-header">
+            <div class="product-icon product-icon-pink">▶</div>
+            <div class="product-type">Chrome Extension · Windows</div>
+            <h3>GrooveVision</h3>
+            <p>Automatically opens the YouTube music video for whatever you're playing in Spotify — muted in the background, so your audio never skips.</p>
+          </div>
+          <div class="product-card-body">
+            <ul class="feature-list">
+              <li>Auto-matches YouTube videos to your Spotify track</li>
+              <li>Stays muted so Spotify audio plays uninterrupted</li>
+              <li>Skips to the new video when you skip songs</li>
+              <li>No Spotify Premium required</li>
+              <li>Premium: pin your favorite video to any song</li>
+            </ul>
+            <div class="product-card-footer">
+              <a href="https://wdparker93.github.io/spotify-youtube-connector-site/"
+                 class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                Learn More
+              </a>
+              <span class="price-tag">Free · <strong>$1.99/mo</strong> Premium</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Improv Helper -->
+        <div class="product-card">
+          <div class="product-card-header">
+            <div class="product-icon product-icon-cyan">🎹</div>
+            <div class="product-type">Desktop App · Windows · Free</div>
+            <h3>Improv Helper</h3>
+            <p>Never lose a musical idea again. Improv Helper listens to your MIDI keyboard and automatically saves your best improvised phrases as MIDI files.</p>
+          </div>
+          <div class="product-card-body">
+            <ul class="feature-list">
+              <li>Auto-captures your best improvised phrases</li>
+              <li>Scores phrases 0–100 based on musical quality</li>
+              <li>Built-in motif library to browse your saves</li>
+              <li>Exports DAW-compatible MIDI files</li>
+              <li>Works with any MIDI keyboard or controller</li>
+            </ul>
+            <div class="product-card-footer">
+              <a href="https://wdparker93.github.io/improvisation-helper-site/"
+                 class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                Learn More
+              </a>
+              <span class="price-tag"><strong>Free</strong> · Open Source</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div>
+          <div class="section-tag">About</div>
+          <h2>Small studio.<br>Real craft.</h2>
+          <p>
+            Catnip Labs is an independent software studio focused on building tools
+            that solve specific problems for musicians and music listeners. No bloat,
+            no feature sprawl — just software that works.
+          </p>
+          <p>
+            Every product starts from a real personal need. If it's worth building,
+            it's worth building well.
+          </p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Products shipped</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">$0</div>
+            <div class="stat-label">Required to get started</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Music-focused</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Accounts required</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="section cta">
+    <div class="container">
+      <h2>Start with what you love</h2>
+      <p>Both tools are free to try — no sign-up, no friction.</p>
+      <div class="cta-btns">
+        <a href="https://wdparker93.github.io/spotify-youtube-connector-site/"
+           class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+          GrooveVision
+        </a>
+        <a href="https://wdparker93.github.io/improvisation-helper-site/"
+           class="btn btn-ghost btn-lg" target="_blank" rel="noopener noreferrer">
+          Improv Helper
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-brand">🐾 Catnip Labs</div>
+    <div class="footer-links">
+      <a href="https://wdparker93.github.io/spotify-youtube-connector-site/"
+         target="_blank" rel="noopener noreferrer">GrooveVision</a>
+      <a href="https://wdparker93.github.io/improvisation-helper-site/"
+         target="_blank" rel="noopener noreferrer">Improv Helper</a>
+      <a id="footer-support" href="#">Contact</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Catnip Labs. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var u = 'wdparker93', d = 'gmail.com';
+      var mailto = 'mailto:' + u + '@' + d + '?subject=Catnip%20Labs%20Inquiry';
+      ['nav-support', 'hero-contact', 'footer-support'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('click', function (e) { e.preventDefault(); window.location = mailto; });
+      });
+    })();
+  </script>
+</body>
+</html>
